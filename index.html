@@ -20,6 +20,7 @@
   @keyframes fadeIn { to { opacity: 1; } }
   #login-screen { display: flex; flex-direction: column; align-items: center; }
   #login-screen h2 { margin-bottom: 20px; color: #1a73e8;}
+  #login-logo {display:block; margin: 0 auto 22px auto; max-width: 240px;}
   #password-input { width:100%; padding:12px; font-size:1.1rem; border:1px solid #ccc; border-radius:8px; margin-bottom:15px; transition:border-color .3s;}
   #password-input:focus { border-color:#1a73e8; outline:none;}
   #login-btn { width:100%; padding:12px; background:#1a73e8; color:white; border:none; border-radius:8px; font-size:1.15rem; cursor:pointer; transition:background-color .3s;}
@@ -82,6 +83,7 @@
 </head>
 <body>
 <div class="container" id="login-screen">
+  <img src="Logo-Novo-Programando-o-Futuro-2023-NOVO.jpg" id="login-logo" alt="Logo Programando o Futuro – Progen">
   <h2>Digite a palavra secreta para entrar</h2>
   <input id="password-input" type="password" placeholder="Palavra secreta" aria-label="Palavra secreta"/>
   <button id="login-btn">Entrar</button>
@@ -168,6 +170,24 @@
   const buttonCursoContainer = document.getElementById("button-curso-container");
   const cursoSelecao = document.getElementById("curso-selecao");
 
+  // LOGIN FUNCTION!
+  loginBtn.addEventListener("click", ()=>{
+    const entered = passwordInput.value.trim();
+    if(entered === SECRET_WORD){
+      isProfessor = false;
+      showScreen("main");
+    } else if (entered === PROFESSOR_PASSWORD) {
+      isProfessor = true;
+      showScreen("main");
+    } else {
+      loginError.textContent = "Palavra secreta incorreta. Tente novamente.";
+      passwordInput.focus();
+    }
+  });
+  passwordInput.addEventListener("keydown", (e)=>{
+    if(e.key==="Enter"){ loginBtn.click(); }
+  });
+
   // Aula salvamento, agora dividido por curso
   function getLessons() {
     try {
@@ -241,6 +261,26 @@
     } else {
       alert("Senha incorreta.");
     }
+  }
+
+  function showScreen(screen){
+    if(screen === "main"){
+      loginScreen.style.display="none";
+      mainScreen.style.display="block";
+      btnAddContent.style.display = isProfessor ? "inline-block" : "none";
+      descAddContent.style.display = isProfessor ? "block" : "none";
+      btnVerRespostas.style.display = isProfessor ? "inline-block" : "none";
+      addContentArea.style.display = "none";
+      resetState();
+    } else {
+      loginScreen.style.display="flex";
+      mainScreen.style.display="none";
+      passwordInput.value="";
+      loginError.textContent="";
+      passwordInput.focus();
+    }
+    contentArea.innerHTML = "";
+    formArea.innerHTML = "";
   }
 
   // Funções para renderizar as aulas do curso atual
@@ -336,7 +376,6 @@
         buttonCursoContainer.appendChild(btn);
       });
     } else {
-      // Para aluno mostra botões para escolher curso (com senha)
       showCourseButtons();
     }
   });
@@ -391,7 +430,6 @@
     if (isProfessor) {
       resetState();
       addContentArea.style.display = "block";
-      // Forçar seleção curso default para professor no form
       cursoSelecao.value = "informatica";
     }
   });
@@ -429,7 +467,6 @@
     document.getElementById("lesson-url").value = "";
     document.getElementById("lesson-label").focus();
 
-    // Atualizar a lista se estiver no curso
     if(currentCourse === curso) renderLessons();
   });
 
@@ -467,10 +504,7 @@
     showScreen("login");
   }
 
-  // Mostra login na primeira visita
   showScreen("login");
-
-  // Função para facilitar foco inicial
   passwordInput.focus();
 
 </script>
