@@ -8,47 +8,58 @@
     * { box-sizing: border-box; margin:0; padding:0; }
     body, html { height:100%; font-family: Arial, sans-serif; background:#f0f4f8; color:#333; }
     .container {
-      max-width: 480px;
+      max-width: 900px;
       margin: 40px auto;
       background: white;
-      padding: 30px 20px;
-      border-radius: 10px;
-      box-shadow: 0 6px 12px rgba(0,0,0,0.09);
+      padding: 30px 32px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.10);
       opacity: 0;
       animation: fadeIn 1s forwards;
     }
     @keyframes fadeIn { to { opacity: 1; } }
     #login-screen { display: flex; flex-direction: column; align-items: center; }
     #login-screen h2 { margin-bottom: 20px; color: #1a73e8;}
-    #password-input { width:100%; padding:12px; font-size:1rem; border:1px solid #ccc; border-radius:8px; margin-bottom:15px; transition:border-color .3s;}
+    #password-input { width:100%; padding:12px; font-size:1.1rem; border:1px solid #ccc; border-radius:8px; margin-bottom:15px; transition:border-color .3s;}
     #password-input:focus { border-color:#1a73e8; outline:none;}
-    #login-btn { width:100%; padding:12px; background:#1a73e8; color:white; border:none; border-radius:8px; font-size:1.1rem; cursor:pointer; transition:background-color .3s;}
+    #login-btn { width:100%; padding:12px; background:#1a73e8; color:white; border:none; border-radius:8px; font-size:1.15rem; cursor:pointer; transition:background-color .3s;}
     #login-btn:hover { background:#155ab6;}
     #login-error{color:#e53935;margin-top:10px;font-weight:bold;min-height:20px;}
     #main-screen{display:none;text-align:center;}
+    #logo-site{display:block;margin:10px auto 24px auto;max-width:250px;}
     #main-screen h1{color:#1a73e8;margin-bottom:12px;}
-    #logo-site{display:block;margin:10px auto 24px auto;max-width:220px;}
-    #welcome-text{margin-bottom:26px;font-size:1.13rem;color:#555;}
-    .btn-main{display:block;width:100%;padding:17px;margin:13px 0;font-size:1.13rem;border-radius:9px;border:none;cursor:pointer;background:#4a90e2;color:white;transition:background-color .3s;}
+    #welcome-text{margin-bottom:26px;font-size:1.2rem;color:#555;}
+    .btn-main{display:inline-block;min-width:200px;padding:19px 40px;margin:13px 10px;font-size:1.18rem;border-radius:9px;border:none;cursor:pointer;background:#4a90e2;color:white;transition:background-color .3s;}
     .btn-main:hover{background:#357ABD;}
-    #content-area{margin-top:28px;text-align:left;max-height:350px;overflow-y:auto;border-top:1px solid #ddd;padding-top:15px;}
+    #content-area{margin-top:35px;text-align:left;max-height:400px;overflow-y:auto;border-top:1px solid #ddd;padding-top:24px;}
     #form-area form{display:flex;flex-direction:column;}
     #form-area label{margin-top:13px;font-weight:600;}
-    #form-area input[type="text"],#form-area textarea { padding:10px;font-size:1rem;border-radius:6px;border:1px solid #ccc;resize:vertical;}
+    #form-area input[type="text"],#form-area textarea { padding:10px;font-size:1.08rem;border-radius:6px;border:1px solid #ccc;resize:vertical;}
     #form-area textarea {min-height:90px;}
     #form-area button[type="submit"]{margin-top:16px;padding:12px;font-size:1.08rem;background:#1a73e8;color:white;border:none;border-radius:8px;cursor:pointer;transition:background-color .3s;}
     #form-area button[type="submit"]:hover{background:#155ab6;}
     #form-message{margin-top:13px;font-weight:bold;color:#2e7d32;}
     .content-link{display:block;margin:8px 0;color:#1a73e8;text-decoration:none;font-weight:600;font-size:1rem;}
     .content-link:hover{text-decoration:underline;}
-    @media (max-width:520px){.container{margin:16px 8px;padding:14px;}#main-screen h1{font-size:1.3rem;}.btn-main{font-size:1rem;padding:13px;}}
+    @media (max-width:960px){.container{max-width:100%;padding:13px;}}
+    @media (max-width:540px){#main-screen h1{font-size:1.15rem;}.btn-main{font-size:1rem;padding:11px;}}
     .info-text{margin:10px 0 17px 0;font-style:italic;color:#777;}
     #btn-add-content, #desc-add-content, #add-content-area{display:none;}
-    #add-content-area{background:#f8fafc;border:1px solid #dde5ec;padding:18px 16px;border-radius:8px;}
+    #add-content-area{background:#f8fafc;border:1px solid #dde5ec;padding:18px 16px;margin-top:28px;border-radius:8px;}
     #add-content-area label{margin-top:10px;}
     #add-content-area input,#add-content-area select{padding:8px;font-size:1rem;border-radius:5px;border:1px solid #bbb;}
     #add-content-area button[type="submit"]{margin-top:15px;padding:11px;font-size:1.05rem;background:#3581b6;color:white;border:none;border-radius:8px;cursor:pointer;}
     #add-content-message{margin-top:9px;font-weight:bold;}
+    .lesson-actions{display:inline-block;vertical-align:middle;margin-left:10px;}
+    .lesson-edit,.lesson-remove{cursor:pointer;padding:3px 13px 3px 13px;border-radius:6px;font-size:0.97rem;margin:0 2px;}
+    .lesson-edit{background:#e3f1ff;color:#155ab6;border:none;}
+    .lesson-remove{background:#ffe3e3;color:#b61515;border:none;}
+    .lesson-edit:hover{background:#bddcff;}
+    .lesson-remove:hover{background:#ffbebe;}
+    .edit-form-area{background:#e8f3fc;padding:9px;margin-bottom:9px;border-radius:6px;}
+    .response-ok{color:#2e7d32;font-weight:bold;}
+    .btn-receber{padding:2px 13px;margin-left:8px;font-size:0.98rem;background:#3581b6;color:white;border:none;border-radius:6px;cursor:pointer;}
+    .btn-receber:hover{background:#155ab6;}
   </style>
 </head>
 <body>
@@ -59,7 +70,6 @@
     <div id="login-error" role="alert" aria-live="assertive"></div>
   </div>
   <div class="container" id="main-screen" role="main">
-    <!-- Exibe o logo no topo -->
     <img src="Logo-Novo-Programando-o-Futuro-2023-NOVO.jpg" id="logo-site" alt="Logo Programando o Futuro – Progen">
     <h1>Programando o Futuro – Progen</h1>
     <p id="welcome-text">Seja bem-vindo! Escolha uma das opções abaixo para continuar:</p>
@@ -70,6 +80,7 @@
     <!-- Botão e área exclusivos do professor -->
     <button class="btn-main" id="btn-add-content" aria-describedby="desc-add-content">Postar Nova Aula (Professor)</button>
     <p id="desc-add-content" class="info-text">Acesso restrito ao professor.</p>
+    <button class="btn-main" id="btn-ver-respostas" style="display:none;">Ver Respostas dos Exercícios</button>
     <div id="content-area" aria-live="polite"></div>
     <div id="form-area"></div>
     <div id="add-content-area">
@@ -92,12 +103,11 @@
     </div>
   </div>
 <script>
-  // Senhas para acesso
   const SECRET_WORD = "Atividade Online";
   const PROFESSOR_PASSWORD = "Soueusei1234!@#";
   let isProfessor = false;
 
-  // Elementos DOM
+  // Elementos
   const loginScreen = document.getElementById("login-screen");
   const mainScreen = document.getElementById("main-screen");
   const passwordInput = document.getElementById("password-input");
@@ -110,8 +120,8 @@
   const descAddContent = document.getElementById("desc-add-content");
   const addContentArea = document.getElementById("add-content-area");
   const formArea = document.getElementById("form-area");
+  const btnVerRespostas = document.getElementById("btn-ver-respostas");
 
-  // Aulas salvas (localStorage)
   function getLessons(){
     let lessons = [];
     try {
@@ -123,7 +133,6 @@
     localStorage.setItem("progenLessons",JSON.stringify(arr));
   }
 
-  // Exemplo de aulas inicialmente cadastradas
   if(!localStorage.getItem("progenLessons")){
     saveLessons([
       { type: 'pdf', label: "Aula 1 - Introdução (PDF)", url: "https://example.com/aula1.pdf" },
@@ -133,14 +142,13 @@
     ]);
   }
 
-  // Função para mostrar telas corretas
   function showScreen(screen){
     if(screen === "main"){
       loginScreen.style.display="none";
       mainScreen.style.display="block";
-      // Professor vê botões extras
-      btnAddContent.style.display = isProfessor ? "block" : "none";
+      btnAddContent.style.display = isProfessor ? "inline-block" : "none";
       descAddContent.style.display = isProfessor ? "block" : "none";
+      btnVerRespostas.style.display = isProfessor ? "inline-block" : "none";
       addContentArea.style.display = "none";
     } else {
       loginScreen.style.display="flex";
@@ -153,7 +161,6 @@
     formArea.innerHTML = "";
   }
 
-  // Validação de senha
   loginBtn.addEventListener("click",()=>{
     const entered = passwordInput.value.trim();
     if(entered === SECRET_WORD){
@@ -171,15 +178,37 @@
     if(e.key==="Enter"){ loginBtn.click(); }
   });
 
-  // Exibir conteúdos das aulas
-  btnContents.addEventListener("click",()=>{
+  function renderLessons(){
     let lessons = getLessons();
     let html = "<h2>Conteúdos das Aulas</h2><ul>";
-    lessons.forEach(item=>{
+    lessons.forEach((item, idx)=>{
+      html += `<li>`;
       if(item.type==='pdf'||item.type==='video'||item.type==='image'){
-        html += `<li><a class="content-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.label}</a></li>`;
+        html += `<a class="content-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.label}</a>`;
       } else if(item.type==='text'){
-        html += `<li><strong>${item.label}:</strong><p>${item.content}</p></li>`;
+        html += `<strong>${item.label}:</strong><p>${item.content}</p>`;
+      }
+      // Ações de edição/remoção para professor
+      if(isProfessor){
+        html += `<span class="lesson-actions">
+          <button class="lesson-edit" onclick="editLesson(${idx})">Editar</button>
+          <button class="lesson-remove" onclick="removeLesson(${idx})">Remover</button>
+        </span>`;
+      }
+      html += `</li>`;
+      // Área de edição inline
+      if(isProfessor && editingIdx === idx){
+        html += `<div class="edit-form-area">
+          <form onsubmit="saveEditLesson(event,${idx})">
+            <label>Título/Descrição: <input type="text" id="edit-label" value="${item.label}" required /></label><br>
+            ${item.type==='text'
+              ? `<label>Conteúdo:<input type="text" id="edit-content" value="${item.content}" required /></label>`
+              : `<label>URL:<input type="text" id="edit-url" value="${item.url}" required /></label>`
+            }
+            <button type="submit">Salvar</button>
+            <button type="button" onclick="cancelEdit()">Cancelar</button>
+          </form>
+        </div>`;
       }
     });
     html += "</ul>";
@@ -187,9 +216,44 @@
     formArea.innerHTML = "";
     addContentArea.style.display="none";
     contentArea.focus();
-  });
+  }
 
-  // Exibir formulário para resposta (aluno/professor)
+  // Exibir conteúdos
+  btnContents.addEventListener("click",renderLessons);
+
+  // Funções editar/remover aula (professor)
+  let editingIdx = null;
+  window.editLesson = function(idx){
+    editingIdx = idx;
+    renderLessons();
+  }
+  window.cancelEdit = function(){
+    editingIdx = null;
+    renderLessons();
+  }
+  window.saveEditLesson = function(e,idx){
+    e.preventDefault();
+    let lessons = getLessons();
+    lessons[idx].label = document.getElementById("edit-label").value;
+    if(lessons[idx].type==='text'){
+      lessons[idx].content = document.getElementById("edit-content").value;
+    }else{
+      lessons[idx].url = document.getElementById("edit-url").value;
+    }
+    saveLessons(lessons);
+    editingIdx = null;
+    renderLessons();
+  }
+  window.removeLesson = function(idx){
+    if(confirm("Tem certeza que deseja remover esta aula?")){
+      let lessons = getLessons();
+      lessons.splice(idx,1);
+      saveLessons(lessons);
+      renderLessons();
+    }
+  }
+
+  // Formulário para respostas dos exercícios
   btnSubmit.addEventListener("click",()=>{
     formArea.innerHTML = `
       <h2>Enviar Respostas dos Exercícios</h2>
@@ -222,6 +286,7 @@
         studentName:name,
         activityName:activity,
         responseText:response,
+        ok:false,
         timestamp:new Date().toISOString()
       });
       localStorage.setItem("progenResponses",JSON.stringify(savedResponses));
@@ -243,7 +308,6 @@
     }
   });
 
-  // Processar formulário de postagem de nova aula (professor)
   document.getElementById("add-content-form").addEventListener("submit",function(e){
     e.preventDefault();
     const label = document.getElementById("lesson-label").value.trim();
@@ -268,7 +332,53 @@
     document.getElementById("lesson-label").focus();
   });
 
-  // Sempre mostrar tela de login ao acessar
+  // Professores veem respostas e confirmam OK Recebido
+  btnVerRespostas.addEventListener("click",()=>{
+    let savedResponses=JSON.parse(localStorage.getItem("progenResponses")||"[]");
+    let html = "<h2>Respostas dos Exercícios</h2><ul>";
+    savedResponses.forEach((r, idx)=>{
+      html += `<li>
+        <strong>${r.studentName}</strong> - <em>${r.activityName}</em> <br>
+        <span>${r.responseText}</span>
+        ${r.ok ? `<span class="response-ok"> (OK Recebido)</span>` : ""}
+        <button class="btn-receber" onclick="marcarRecebido(${idx})">${r.ok?'Desmarcar OK':'Marcar OK Recebido'}</button>
+      </li>`;
+    });
+    html += "</ul>";
+    contentArea.innerHTML = html;
+    formArea.innerHTML = "";
+    addContentArea.style.display="none";
+    contentArea.focus();
+  });
+  window.marcarRecebido = function(idx){
+    let savedResponses=JSON.parse(localStorage.getItem("progenResponses")||"[]");
+    savedResponses[idx].ok = !savedResponses[idx].ok;
+    localStorage.setItem("progenResponses",JSON.stringify(savedResponses));
+    btnVerRespostas.click();
+  };
+
+  // Mostrar resposta OK para o aluno também
+  function alunoVisualizaRespostas(){
+    let savedResponses=JSON.parse(localStorage.getItem("progenResponses")||"[]");
+    let html = "<h2>Suas Respostas Enviadas</h2><ul>";
+    savedResponses.forEach((r)=>{
+      html += `<li>
+        <strong>${r.studentName}</strong> - <em>${r.activityName}</em><br>
+        <span>${r.responseText}</span>
+        ${r.ok ? `<span class="response-ok"> (OK Recebido)</span>` : ""}
+      </li>`;
+    });
+    html += "</ul>";
+    contentArea.innerHTML = html;
+    formArea.innerHTML = "";
+    addContentArea.style.display="none";
+    contentArea.focus();
+  }
+
+  // Exemplo: mostrar respostas já enviadas para o aluno
+  // (adicione botão se desejar)
+  // document.getElementById("btn-suareposta").onclick = alunoVisualizaRespostas;
+
   showScreen("login");
 </script>
 </body>
