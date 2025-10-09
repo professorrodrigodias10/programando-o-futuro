@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programando o Futuro – Progen</title>
+  <style>
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+    }
+
+    /* Container centralizado para as telas */
+    .container {
+      max-width: 480px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    /* Animação simples fade-in */
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Tela de senha */
+    #login-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #login-screen h2 {
+      margin-bottom: 20px;
+      color: #1a73e8;
+    }
+
+    #password-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      transition: border-color 0.3s;
+    }
+
+    #password-input:focus {
+      border-color: #1a73e8;
+      outline: none;
+    }
+
+    #login-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    #login-btn:hover {
+      background-color: #155ab6;
+    }
+
+    #login-error {
+      color: #e53935;
+      margin-top: 10px;
+      font-weight: bold;
+      min-height: 20px;
+    }
+
+    /* Página principal */
+    #main-screen {
+      display: none;
+      text-align: center;
+    }
+
+    #main-screen h1 {
+      color: #1a73e8;
+      margin-bottom: 15px;
+      font-size: 2rem;
+    }
+
+    #welcome-text {
+      margin-bottom: 30px;
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    /* Botões grandes principais */
+    .btn-main {
+      display: block;
+      width: 100%;
+      padding: 18px;
+      margin: 12px 0;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background-color: #4a90e2;
+      color: white;
+      transition: background-color 0.3s;
+    }
+
+    .btn-main:hover {
+      background-color: #357ABD;
+    }
+
+    /* Área de conteúdo */
+    #content-area {
+      margin-top: 30px;
+      text-align: left;
+      max-height: 400px;
+      overflow-y: auto;
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+    }
+
+    /* Formulário envio respostas */
+    #form-area form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #form-area label {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    #form-area input[type="text"],
+    #form-area textarea {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      resize: vertical;
+    }
+
+    #form-area textarea {
+      min-height: 120px;
+    }
+
+    #form-area button[type="submit"] {
+      margin-top: 20px;
+      padding: 14px;
+      font-size: 1.1rem;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    #form-area button[type="submit"]:hover {
+      background-color: #155ab6;
+    }
+
+    /* Mensagem de sucesso */
+    #form-message {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    /* Links de conteúdo */
+    .content-link {
+      display: block;
+      margin: 8px 0;
+      color: #1a73e8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .content-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsividade */
+    @media (max-width: 520px) {
+      .container {
+        margin: 20px 10px;
+        padding: 20px;
+      }
+      #main-screen h1 {
+        font-size: 1.5rem;
+      }
+      .btn-main {
+        font-size: 1rem;
+        padding: 14px;
+      }
+    }
+
+    /* Texto indicativo */
+    .info-text {
+      margin: 10px 0 20px 0;
+      font-style: italic;
+      color: #777;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" id="login-screen">
+    <h2>Digite a palavra secreta para entrar</h2>
+    <input id="password-input" type="password" placeholder="Palavra secreta" aria-label="Palavra secreta"/>
+    <button id="login-btn">Entrar</button>
+    <div id="login-error" role="alert" aria-live="assertive"></div>
+  </div>
+
+  <div class="container" id="main-screen" role="main">
+    <h1>Programando o Futuro – Progen</h1>
+    <p id="welcome-text">Seja bem-vindo! Escolha uma das opções abaixo para continuar:</p>
+    
+    <button class="btn-main" id="btn-contents" aria-describedby="desc-contents">Conteúdos das Aulas</button>
+    <p id="desc-contents" class="info-text">Clique para acessar PDFs, vídeos, textos e imagens das aulas.</p>
+
+    <button class="btn-main" id="btn-submit" aria-describedby="desc-submit">Enviar Respostas dos Exercícios</button>
+    <p id="desc-submit" class="info-text">Preencha o formulário para enviar suas respostas.</p>
+
+    <div id="content-area" aria-live="polite"></div>
+  </div>
+
+<script>
+  // Palavra secreta esperada
+  const SECRET_WORD = "Atividade Online";
+
+  // Elementos DOM
+  const loginScreen = document.getElementById("login-screen");
+  const mainScreen = document.getElementById("main-screen");
+  const passwordInput = document.getElementById("password-input");
+  const loginBtn = document.getElementById("login-btn");
+  const loginError = document.getElementById("login-error");
+  const contentArea = document.getElementById("content-area");
+  const btnContents = document.getElementById("btn-contents");
+  const btnSubmit = document.getElementById("btn-submit");
+
+  // Função para mostrar/ocultar telas
+  function showScreen(screen) {
+    if(screen === "main") {
+      loginScreen.style.display = "none";
+      mainScreen.style.display = "block";
+    } else if(screen === "login") {
+      loginScreen.style.display = "flex";
+      mainScreen.style.display = "none";
+      passwordInput.value = "";
+      loginError.textContent = "";
+      passwordInput.focus();
+    }
+    contentArea.innerHTML = ""; // Limpa conteúdo sempre que troca
+  }
+
+  // Valida a senha e exibe a tela principal se correta
+  loginBtn.addEventListener("click", () => {
+    const entered = passwordInput.value.trim();
+    if (entered === SECRET_WORD) {
+      showScreen("main");
+    } else {
+      loginError.textContent = "Palavra secreta incorreta. Tente novamente.";
+      passwordInput.focus();
+    }
+  });
+
+  // Permitir Enter na senha para ativar o botão
+  passwordInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      loginBtn.click();
+    }
+  });
+
+  // Conteúdos fixos para demonstração
+  const aulaContents = [
+    { type: 'pdf', label: "Aula 1 - Introdução (PDF)", url: "https://example.com/aula1.pdf" },
+    { type: 'video', label: "Vídeo Aula 2 - Conceitos Básicos", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
+    { type: 'text', label: "Resumo da Aula 3", content: "Aqui está um resumo breve da aula 3: programação básica, variáveis, e estruturas de controle." },
+    { type: 'image', label: "Imagem ilustrativa da Aula 4", url: "https://via.placeholder.com/400x200?text=Aula+4" }
+  ];
+
+  // Exibir conteúdos das aulas
+  btnContents.addEventListener("click", () => {
+    let html = "<h2>Conteúdos das Aulas</h2><ul>";
+    aulaContents.forEach(item => {
+      if (item.type === 'pdf' || item.type === 'video' || item.type === 'image') {
+        html += `<li><a class="content-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.label}</a></li>`;
+      } else if (item.type === 'text') {
+        html += `<li><strong>${item.label}:</strong><p>${item.content}</p></li>`;
+      }
+    });
+    html += "</ul>";
+    contentArea.innerHTML = html;
+    contentArea.focus();
+  });
+
+  // Criar e exibir formulário simples para envio de respostas
+  btnSubmit.addEventListener("click", () => {
+    contentArea.innerHTML = `
+      <h2>Enviar Respostas dos Exercícios</h2>
+      <form id="response-form" aria-label="Formulário para enviar respostas">
+        <label for="student-name">Nome do aluno:</label>
+        <input type="text" id="student-name" name="studentName" required aria-required="true" />
+
+        <label for="activity-name">Nome da atividade:</label>
+        <input type="text" id="activity-name" name="activityName" required aria-required="true" />
+
+        <label for="response-text">Resposta:</label>
+        <textarea id="response-text" name="responseText" required aria-required="true"></textarea>
+
+        <button type="submit">Enviar</button>
+        <div id="form-message" role="alert" aria-live="assertive"></div>
+      </form>
+    `;
+    const form = document.getElementById("response-form");
+    const msg = document.getElementById("form-message");
+
+    // Tentativa de enviar para Google Forms pode ser feita aqui,
+    // mas neste código será salvo no LocalStorage por simplicidade.
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = form.studentName.value.trim();
+      const activity = form.activityName.value.trim();
+      const response = form.responseText.value.trim();
+
+      if(name === "" || activity === "" || response === "") {
+        msg.textContent = "Por favor, preencha todos os campos.";
+        msg.style.color = "#e53935";
+        return;
+      }
+
+      // Obter respostas já salvas, ou criar um array vazio
+      let savedResponses = JSON.parse(localStorage.getItem("progenResponses") || "[]");
+
+      // Adicionar nova resposta com timestamp
+      savedResponses.push({
+        studentName: name,
+        activityName: activity,
+        responseText: response,
+        timestamp: new Date().toISOString()
+      });
+
+      // Salvar de novo no LocalStorage
+      localStorage.setItem("progenResponses", JSON.stringify(savedResponses));
+
+      // Mensagem de sucesso e reset do formulário
+      msg.style.color = "#2e7d32";
+      msg.textContent = "Resposta enviada com sucesso!";
+
+      form.reset();
+      form.studentName.focus();
+    });
+
+    contentArea.focus();
+  });
+
+  // Mostrar tela de login inicialmente
+  showScreen("login");
+</script>
+</body>
+</html>
