@@ -5,130 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Programando o Futuro – Progen</title>
 <style>
-body, html {
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: url('fundo.jpg') no-repeat center center fixed;
-  background-size: cover;
-  color: #333;
-}
-.container {
-  max-width: 900px;
-  margin: 40px auto;
-  background: rgba(255,255,255,0.96);
-  padding: 30px 32px;
-  border-radius: 14px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.10);
-  opacity: 0;
-  animation: fadeIn 1s forwards;
-}
-@keyframes fadeIn { to { opacity: 1; } }
-.header-box {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-#login-logo,
-#logo-site {
-  max-width: 180px;
-  margin: 0 20px 0 0;
-  border-radius: 12px;
-  background: #e2eefa;
-  padding: 5px;
-}
-#professor-foto {
-  max-width: 120px;
-  max-height: 120px;
-  border-radius: 16px;
-  object-fit: cover;
-  background: #ecf0f6; 
-  border: 2px solid #bcd;
-}
-#login-screen h2 { margin-bottom: 20px; color: #1a73e8;}
-#password-input { width:100%; padding:12px; font-size:1.1rem; border:1px solid #ccc; border-radius:8px; margin-bottom:15px; transition:border-color .3s;}
-#password-input:focus { border-color:#1a73e8; outline:none;}
-#login-btn { width:100%; padding:12px; background:#1a73e8; color:white; border:none; border-radius:8px; font-size:1.15rem; cursor:pointer; transition:background-color .3s;}
-#login-btn:hover { background:#155ab6;}
-#login-error{color:#e53935;margin-top:10px;font-weight:bold;min-height:20px;}
-#main-screen{display:none;text-align:center;}
-#main-screen h1{color:#1a73e8;margin-bottom:12px;}
-#welcome-text{margin-bottom:26px;font-size:1.2rem;color:#555;}
-.btn-main{display:inline-block;min-width:200px;padding:19px 40px;margin:13px 10px;font-size:1.18rem;border-radius:9px;border:none;cursor:pointer;background:#4a90e2;color:white;transition:background-color .3s;}
-.btn-main:hover{background:#357ABD;}
-#content-area{margin-top:35px;text-align:left;max-height:400px;overflow-y:auto;border-top:1px solid #ddd;padding-top:24px;}
-#form-area form{display:flex;flex-direction:column;}
-#form-area label{margin-top:13px;font-weight:600;}
-#form-area input[type="text"],#form-area textarea,#curso-selecao { padding:10px;font-size:1.08rem;border-radius:6px;border:1px solid #ccc;resize:vertical;}
-#form-area textarea {min-height:90px;}
-#form-area button[type="submit"]{margin-top:16px;padding:12px;font-size:1.08rem;background:#1a73e8;color:white;border:none;border-radius:8px;cursor:pointer;transition:background-color .3s;}
-#form-area button[type="submit"]:hover{background:#155ab6;}
-#form-message{margin-top:13px;font-weight:bold;color:#2e7d32;}
-.content-link{display:block;margin:8px 0;color:#1a73e8;text-decoration:none;font-weight:600;font-size:1rem;}
-.content-link:hover{text-decoration:underline;}
-@media (max-width:960px){.container{max-width:100%;padding:13px;}}
-@media (max-width:540px){
-  #main-screen h1{font-size:1.15rem;}
-  .btn-main{font-size:1rem;padding:11px;}
-  .container{margin:5vw 3vw;}
-  .header-box{flex-direction:column;}
-  #login-logo, #logo-site {margin:0 0 10px 0;}
-}
-.info-text{margin:10px 0 17px 0;font-style:italic;color:#777;}
-#btn-add-content, #desc-add-content, #add-content-area, #btn-ver-respostas{display:none;}
-#add-content-area{background:#f8fafc;border:1px solid #dde5ec;padding:18px 16px;margin-top:28px;border-radius:8px;text-align:left;}
-#add-content-area label{margin-top:10px;display:block;}
-#add-content-area input,#add-content-area select{padding:8px;font-size:1rem;border-radius:5px;border:1px solid #bbb;width:100%;max-width:600px;}
-#add-content-area button[type="submit"]{margin-top:15px;padding:11px;font-size:1.05rem;background:#3581b6;color:white;border:none;border-radius:8px;cursor:pointer;}
-#add-content-message{margin-top:9px;font-weight:bold;}
-.lesson-actions{display:inline-block;vertical-align:middle;margin-left:10px;}
-.lesson-edit,.lesson-remove{cursor:pointer;padding:3px 13px 3px 13px;border-radius:6px;font-size:0.97rem;margin:0 2px;}
-.lesson-edit{background:#e3f1ff;color:#155ab6;border:none;}
-.lesson-remove{background:#ffe3e3;color:#b61515;border:none;}
-.lesson-edit:hover{background:#bddcff;}
-.lesson-remove:hover{background:#ffbebe;}
-.edit-form-area{background:#e8f3fc;padding:9px;margin-bottom:9px;border-radius:6px;}
-.response-ok{color:#2e7d32;font-weight:bold;}
-.btn-receber{padding:2px 13px;margin-left:8px;font-size:0.98rem;background:#3581b6;color:white;border:none;border-radius:6px;cursor:pointer;}
-.btn-receber:hover{background:#155ab6;}
-#button-curso-container {
-  margin-top: 20px;
-  text-align:center;
-}
-#button-curso-container button {
-  margin: 6px 10px;
-  padding: 14px 26px;
-  font-size: 1.1rem;
-  border-radius: 10px;
-  border: none;
-  background-color: #4a90e2;
-  color: white;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-#button-curso-container button:hover {
-  background-color: #357ABD;
-}
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body, html { height:100%; font-family: Arial, sans-serif; background:#f0f4f8; color:#333; }
+  .container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px 32px;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  #login-screen { display: flex; flex-direction: column; align-items: center; }
+  #login-screen h2 { margin-bottom: 20px; color: #1a73e8;}
+  #login-logo {display:block; margin: 0 auto 22px auto; max-width: 240px;}
+  #password-input { width:100%; padding:12px; font-size:1.1rem; border:1px solid #ccc; border-radius:8px; margin-bottom:15px; transition:border-color .3s;}
+  #password-input:focus { border-color:#1a73e8; outline:none;}
+  #login-btn { width:100%; padding:12px; background:#1a73e8; color:white; border:none; border-radius:8px; font-size:1.15rem; cursor:pointer; transition:background-color .3s;}
+  #login-btn:hover { background:#155ab6;}
+  #login-error{color:#e53935;margin-top:10px;font-weight:bold;min-height:20px;}
+  #main-screen{display:none;text-align:center;}
+  #logo-site{display:block;margin:10px auto 24px auto;max-width:250px;}
+  #main-screen h1{color:#1a73e8;margin-bottom:12px;}
+  #welcome-text{margin-bottom:26px;font-size:1.2rem;color:#555;}
+  .btn-main{display:inline-block;min-width:200px;padding:19px 40px;margin:13px 10px;font-size:1.18rem;border-radius:9px;border:none;cursor:pointer;background:#4a90e2;color:white;transition:background-color .3s;}
+  .btn-main:hover{background:#357ABD;}
+  #content-area{margin-top:35px;text-align:left;max-height:400px;overflow-y:auto;border-top:1px solid #ddd;padding-top:24px;}
+  #form-area form{display:flex;flex-direction:column;}
+  #form-area label{margin-top:13px;font-weight:600;}
+  #form-area input[type="text"],#form-area textarea,#curso-selecao { padding:10px;font-size:1.08rem;border-radius:6px;border:1px solid #ccc;resize:vertical;}
+  #form-area textarea {min-height:90px;}
+  #form-area button[type="submit"]{margin-top:16px;padding:12px;font-size:1.08rem;background:#1a73e8;color:white;border:none;border-radius:8px;cursor:pointer;transition:background-color .3s;}
+  #form-area button[type="submit"]:hover{background:#155ab6;}
+  #form-message{margin-top:13px;font-weight:bold;color:#2e7d32;}
+  .content-link{display:block;margin:8px 0;color:#1a73e8;text-decoration:none;font-weight:600;font-size:1rem;}
+  .content-link:hover{text-decoration:underline;}
+  @media (max-width:960px){.container{max-width:100%;padding:13px;}}
+  @media (max-width:540px){#main-screen h1{font-size:1.15rem;}.btn-main{font-size:1rem;padding:11px;}}
+  .info-text{margin:10px 0 17px 0;font-style:italic;color:#777;}
+  #btn-add-content, #desc-add-content, #add-content-area, #btn-ver-respostas{display:none;}
+  #add-content-area{background:#f8fafc;border:1px solid #dde5ec;padding:18px 16px;margin-top:28px;border-radius:8px;text-align:left;}
+  #add-content-area label{margin-top:10px;display:block;}
+  #add-content-area input,#add-content-area select{padding:8px;font-size:1rem;border-radius:5px;border:1px solid #bbb;width:100%;max-width:600px;}
+  #add-content-area button[type="submit"]{margin-top:15px;padding:11px;font-size:1.05rem;background:#3581b6;color:white;border:none;border-radius:8px;cursor:pointer;}
+  #add-content-message{margin-top:9px;font-weight:bold;}
+  .lesson-actions{display:inline-block;vertical-align:middle;margin-left:10px;}
+  .lesson-edit,.lesson-remove{cursor:pointer;padding:3px 13px 3px 13px;border-radius:6px;font-size:0.97rem;margin:0 2px;}
+  .lesson-edit{background:#e3f1ff;color:#155ab6;border:none;}
+  .lesson-remove{background:#ffe3e3;color:#b61515;border:none;}
+  .lesson-edit:hover{background:#bddcff;}
+  .lesson-remove:hover{background:#ffbebe;}
+  .edit-form-area{background:#e8f3fc;padding:9px;margin-bottom:9px;border-radius:6px;}
+  .response-ok{color:#2e7d32;font-weight:bold;}
+  .btn-receber{padding:2px 13px;margin-left:8px;font-size:0.98rem;background:#3581b6;color:white;border:none;border-radius:6px;cursor:pointer;}
+  .btn-receber:hover{background:#155ab6;}
+  #button-curso-container {
+    margin-top: 20px;
+    text-align:center;
+  }
+  #button-curso-container button {
+    margin: 6px 10px;
+    padding: 14px 26px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    border: none;
+    background-color: #4a90e2;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  #button-curso-container button:hover {
+    background-color: #357ABD;
+  }
 </style>
 </head>
 <body>
 <div class="container" id="login-screen">
-  <div class="header-box">
-    <img src="Logo-Novo-Programando-o-Futuro-2023-NOVO.jpg" id="login-logo" alt="Logo Programando o Futuro – Progen">
-    <img src="professor.jpg" id="professor-foto" alt="Foto do Professor">
-  </div>
+  <img src="Logo-Novo-Programando-o-Futuro-2023-NOVO.jpg" id="login-logo" alt="Logo Programando o Futuro – Progen">
   <h2>Digite a palavra secreta para entrar</h2>
   <input id="password-input" type="password" placeholder="Palavra secreta" aria-label="Palavra secreta"/>
   <button id="login-btn">Entrar</button>
   <div id="login-error" role="alert" aria-live="assertive"></div>
 </div>
 <div class="container" id="main-screen" role="main" tabindex="0">
-  <div class="header-box">
-    <img src="Logo-Novo-Programando-o-Futuro-2023-NOVO.jpg" id="logo-site" alt="Logo Programando o Futuro – Progen">
-    <img src="professor.jpg" id="professor-foto" alt="Foto do Professor">
-  </div>
+  <img src="Logo-Novo-Programando-o-Futuro-2023-NOVO.jpg" id="logo-site" alt="Logo Programando o Futuro – Progen">
   <h1>Programando o Futuro – Progen</h1>
   <p id="welcome-text">Seja bem-vindo! Escolha uma das opções abaixo para continuar:</p>
   <button class="btn-main" id="btn-contents" aria-describedby="desc-contents">Conteúdos das Aulas</button>
@@ -138,7 +100,10 @@ body, html {
   <button class="btn-main" id="btn-add-content" aria-describedby="desc-add-content">Postar Nova Aula (Professor)</button>
   <p id="desc-add-content" class="info-text">Acesso restrito ao professor.</p>
   <button class="btn-main" id="btn-ver-respostas">Ver Respostas dos Exercícios (Professor)</button>
+
+  <!-- Botões dos cursos -->
   <div id="button-curso-container" style="display:none;"></div>
+
   <div id="content-area" aria-live="polite"></div>
   <div id="form-area"></div>
   <div id="add-content-area" aria-live="polite" aria-label="Área para postar nova aula" style="display:none;text-align:left;">
@@ -168,329 +133,380 @@ body, html {
   </div>
 </div>
 <script>
-const SECRET_WORD = "Atividade Online";
-const PROFESSOR_PASSWORD = "Soeusei1234!@#";
-const COURSE_PASSWORDS = {
-  informatica: "Info1234",
-  logica: "Logica4321",
-  especializacao: "Esp5678"
-};
-const COURSE_NAMES = {
-  informatica: "Informática Essencial",
-  logica: "Lógica e Programação",
-  especializacao: "Especialização em Lógica e Programação"
-};
-let isProfessor = false;
-let currentCourse = null;
-let editingIdx = null;
-const loginScreen = document.getElementById("login-screen");
-const mainScreen = document.getElementById("main-screen");
-const passwordInput = document.getElementById("password-input");
-const loginBtn = document.getElementById("login-btn");
-const loginError = document.getElementById("login-error");
-const contentArea = document.getElementById("content-area");
-const formArea = document.getElementById("form-area");
-const btnContents = document.getElementById("btn-contents");
-const btnSubmit = document.getElementById("btn-submit");
-const btnAddContent = document.getElementById("btn-add-content");
-const descAddContent = document.getElementById("desc-add-content");
-const addContentArea = document.getElementById("add-content-area");
-const btnVerRespostas = document.getElementById("btn-ver-respostas");
-const buttonCursoContainer = document.getElementById("button-curso-container");
-const cursoSelecao = document.getElementById("curso-selecao");
-loginBtn.addEventListener("click", ()=>{
-  const entered = passwordInput.value.trim();
-  if(entered === SECRET_WORD){
-    isProfessor = false;
-    showScreen("main");
-  } else if (entered === PROFESSOR_PASSWORD) {
-    isProfessor = true;
-    showScreen("main");
-  } else {
-    loginError.textContent = "Palavra secreta incorreta. Tente novamente.";
-    passwordInput.focus();
-  }
-});
-passwordInput.addEventListener("keydown", (e)=>{
-  if(e.key==="Enter"){ loginBtn.click(); }
-});
-function getLessons() {
-  try {
-    return JSON.parse(localStorage.getItem("progenLessons") || "{}");
-  } catch {
-    return {};
-  }
-}
-function saveLessons(obj) {
-  localStorage.setItem("progenLessons", JSON.stringify(obj));
-}
-function getResponses() {
-  try {
-    return JSON.parse(localStorage.getItem("progenResponses") || "[]");
-  } catch {
-    return [];
-  }
-}
-function saveResponses(arr) {
-  localStorage.setItem("progenResponses", JSON.stringify(arr));
-}
-function initLessons() {
-  let lessons = getLessons();
-  let changed = false;
-  ['informatica','logica','especializacao'].forEach(curso=>{
-    if(!lessons[curso]){
-      lessons[curso] = [];
-      changed = true;
+  const SECRET_WORD = "Atividade Online";
+  const PROFESSOR_PASSWORD = "Soueusei1234!@#";
+
+  // Senhas dos cursos
+  const COURSE_PASSWORDS = {
+    informatica: "Info1234",
+    logica: "Logica4321",
+    especializacao: "Esp5678"
+  };
+
+  // Map para nomes legíveis dos cursos
+  const COURSE_NAMES = {
+    informatica: "Informática Essencial",
+    logica: "Lógica e Programação",
+    especializacao: "Especialização em Lógica e Programação"
+  };
+
+  let isProfessor = false;
+  let currentCourse = null;
+  let editingIdx = null;
+
+  const loginScreen = document.getElementById("login-screen");
+  const mainScreen = document.getElementById("main-screen");
+  const passwordInput = document.getElementById("password-input");
+  const loginBtn = document.getElementById("login-btn");
+  const loginError = document.getElementById("login-error");
+  const contentArea = document.getElementById("content-area");
+  const formArea = document.getElementById("form-area");
+  const btnContents = document.getElementById("btn-contents");
+  const btnSubmit = document.getElementById("btn-submit");
+  const btnAddContent = document.getElementById("btn-add-content");
+  const descAddContent = document.getElementById("desc-add-content");
+  const addContentArea = document.getElementById("add-content-area");
+  const btnVerRespostas = document.getElementById("btn-ver-respostas");
+  const buttonCursoContainer = document.getElementById("button-curso-container");
+  const cursoSelecao = document.getElementById("curso-selecao");
+
+  // LOGIN FUNCTION!
+  loginBtn.addEventListener("click", ()=>{
+    const entered = passwordInput.value.trim();
+    if(entered === SECRET_WORD){
+      isProfessor = false;
+      showScreen("main");
+    } else if (entered === PROFESSOR_PASSWORD) {
+      isProfessor = true;
+      showScreen("main");
+    } else {
+      loginError.textContent = "Palavra secreta incorreta. Tente novamente.";
+      passwordInput.focus();
     }
   });
-  if(changed){
-    saveLessons(lessons);
-  }
-}
-initLessons();
-function resetState() {
-  editingIdx = null;
-  currentCourse = null;
-  contentArea.innerHTML = "";
-  formArea.innerHTML = "";
-  addContentArea.style.display = "none";
-}
-function showCourseButtons() {
-  buttonCursoContainer.style.display = "block";
-  buttonCursoContainer.innerHTML = "";
-  ["informatica", "logica", "especializacao"].forEach(curso => {
-    const btn = document.createElement("button");
-    btn.textContent = COURSE_NAMES[curso];
-    btn.onclick = () => enterCourse(curso);
-    buttonCursoContainer.appendChild(btn);
+  passwordInput.addEventListener("keydown", (e)=>{
+    if(e.key==="Enter"){ loginBtn.click(); }
   });
-}
-function enterCourse(curso) {
-  const senha = prompt(`Digite a senha de acesso para o curso "${COURSE_NAMES[curso]}"`);
-  if (senha === COURSE_PASSWORDS[curso]) {
-    currentCourse = curso;
-    buttonCursoContainer.style.display = "none";
-    renderLessons();
-  } else {
-    alert("Senha incorreta.");
-  }
-}
-function showScreen(screen){
-  if(screen === "main"){
-    loginScreen.style.display="none";
-    mainScreen.style.display="block";
-    btnAddContent.style.display = isProfessor ? "inline-block" : "none";
-    descAddContent.style.display = isProfessor ? "block" : "none";
-    btnVerRespostas.style.display = isProfessor ? "inline-block" : "none";
-    addContentArea.style.display = "none";
-    resetState();
-  } else {
-    loginScreen.style.display="flex";
-    mainScreen.style.display="none";
-    passwordInput.value="";
-    loginError.textContent="";
-    passwordInput.focus();
-  }
-  contentArea.innerHTML = "";
-  formArea.innerHTML = "";
-}
-function renderLessons(){
-  if(!currentCourse && !isProfessor) {
-    contentArea.innerHTML = "<p>Selecione um curso para ver as aulas.</p>";
-    return;
-  }
-  let lessons = getLessons();
-  let lista = lessons[currentCourse] || [];
-  let html = `<h2>Aulas do curso ${COURSE_NAMES[currentCourse] || "Todos os Cursos"}</h2><ul>`;
-  lista.forEach((item, idx) => {
-    html += `<li>`;
-    if(item.type === 'pdf' || item.type === 'video' || item.type === 'image') {
-      html += `<a class="content-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.label}</a>`;
-    } else if(item.type === 'text') {
-      html += `<strong>${item.label}:</strong><p>${item.content}</p>`;
+
+  // Aula salvamento, agora dividido por curso
+  function getLessons() {
+    try {
+      return JSON.parse(localStorage.getItem("progenLessons") || "{}");
+    } catch {
+      return {};
     }
-    if(isProfessor) {
-      html += `<span class="lesson-actions">
-        <button class="lesson-edit" onclick="editLesson(${idx})">Editar</button>
-        <button class="lesson-remove" onclick="removeLesson(${idx})">Remover</button>
-        </span>`;
-    }
-    html += `</li>`;
-    if(isProfessor && editingIdx === idx){
-      html += `<div class="edit-form-area">
-      <form onsubmit="saveEditLesson(event,${idx})">
-        <label>Título/Descrição: <input type="text" id="edit-label" value="${item.label}" required /></label><br>
-        ${item.type === 'text' ? 
-          `<label>Conteúdo: <input type="text" id="edit-content" value="${item.content}" required /></label>` : 
-          `<label>URL: <input type="text" id="edit-url" value="${item.url}" required /></label>`}
-        <button type="submit">Salvar</button>
-        <button type="button" onclick="cancelEdit()">Cancelar</button>
-      </form>
-      </div>`;
-    }
-  });
-  html += "</ul>";
-  contentArea.innerHTML = html;
-  formArea.innerHTML = "";
-  addContentArea.style.display = "none";
-  contentArea.focus();
-}
-window.editLesson = function(idx){
-  editingIdx = idx;
-  renderLessons();
-}
-window.cancelEdit = function(){
-  editingIdx = null;
-  renderLessons();
-}
-window.saveEditLesson = function(e,idx){
-  e.preventDefault();
-  let lessons = getLessons();
-  lessons[currentCourse][idx].label = document.getElementById("edit-label").value;
-  if(lessons[currentCourse][idx].type === 'text'){
-    lessons[currentCourse][idx].content = document.getElementById("edit-content").value;
-  } else {
-    lessons[currentCourse][idx].url = document.getElementById("edit-url").value;
   }
-  saveLessons(lessons);
-  editingIdx = null;
-  renderLessons();
-}
-window.removeLesson = function(idx){
-  if(confirm("Tem certeza que deseja remover esta aula?")){
+
+  function saveLessons(obj) {
+    localStorage.setItem("progenLessons", JSON.stringify(obj));
+  }
+
+  // Respostas (sem mudança)
+  function getResponses() {
+    try {
+      return JSON.parse(localStorage.getItem("progenResponses") || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveResponses(arr) {
+    localStorage.setItem("progenResponses", JSON.stringify(arr));
+  }
+
+  // Inicializar dados caso não existam
+  function initLessons() {
     let lessons = getLessons();
-    lessons[currentCourse].splice(idx,1);
-    saveLessons(lessons);
-    renderLessons();
+    let changed = false;
+    ['informatica','logica','especializacao'].forEach(curso=>{
+      if(!lessons[curso]){
+        lessons[curso] = [];
+        changed = true;
+      }
+    });
+    if(changed){
+      saveLessons(lessons);
+    }
   }
-}
-btnContents.addEventListener("click",()=>{
-  if(isProfessor){
+
+  initLessons();
+
+  function resetState() {
+    editingIdx = null;
     currentCourse = null;
     contentArea.innerHTML = "";
     formArea.innerHTML = "";
     addContentArea.style.display = "none";
+  }
+
+  // Mostra os botoes dos cursos na tela principal
+  function showCourseButtons() {
     buttonCursoContainer.style.display = "block";
     buttonCursoContainer.innerHTML = "";
     ["informatica", "logica", "especializacao"].forEach(curso => {
       const btn = document.createElement("button");
       btn.textContent = COURSE_NAMES[curso];
-      btn.onclick = () => {
-        currentCourse = curso;
-        renderLessons();
-      };
+      btn.onclick = () => enterCourse(curso);
       buttonCursoContainer.appendChild(btn);
     });
-  } else {
-    showCourseButtons();
   }
-});
-btnSubmit.addEventListener("click", () => {
-  formArea.innerHTML = `
-  <h2>Enviar Respostas dos Exercícios</h2>
-  <form id="response-form" aria-label="Formulário para enviar respostas">
-    <label for="student-name">Nome do aluno:</label>
-    <input type="text" id="student-name" name="studentName" required aria-required="true" />
-    <label for="activity-name">Nome da atividade:</label>
-    <input type="text" id="activity-name" name="activityName" required aria-required="true" />
-    <label for="response-text">Resposta:</label>
-    <textarea id="response-text" name="responseText" required aria-required="true"></textarea>
-    <button type="submit">Enviar</button>
-    <div id="form-message" role="alert" aria-live="assertive"></div>
-  </form>`;
-  contentArea.innerHTML = "";
-  addContentArea.style.display = "none";
-  const form = document.getElementById("response-form");
-  const msg = document.getElementById("form-message");
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const name = form.studentName.value.trim();
-    const activity = form.activityName.value.trim();
-    const response = form.responseText.value.trim();
-    if(name === "" || activity === "" || response === ""){
-      msg.textContent = "Por favor, preencha todos os campos.";
-      msg.style.color = "#e53935";
+
+  // Entrada no curso (senha)
+  function enterCourse(curso) {
+    const senha = prompt(`Digite a senha de acesso para o curso "${COURSE_NAMES[curso]}"`);
+    if (senha === COURSE_PASSWORDS[curso]) {
+      currentCourse = curso;
+      buttonCursoContainer.style.display = "none";
+      renderLessons();
+    } else {
+      alert("Senha incorreta.");
+    }
+  }
+
+  function showScreen(screen){
+    if(screen === "main"){
+      loginScreen.style.display="none";
+      mainScreen.style.display="block";
+      btnAddContent.style.display = isProfessor ? "inline-block" : "none";
+      descAddContent.style.display = isProfessor ? "block" : "none";
+      btnVerRespostas.style.display = isProfessor ? "inline-block" : "none";
+      addContentArea.style.display = "none";
+      resetState();
+    } else {
+      loginScreen.style.display="flex";
+      mainScreen.style.display="none";
+      passwordInput.value="";
+      loginError.textContent="";
+      passwordInput.focus();
+    }
+    contentArea.innerHTML = "";
+    formArea.innerHTML = "";
+  }
+
+  // Funções para renderizar as aulas do curso atual
+  function renderLessons(){
+    if(!currentCourse && !isProfessor) {
+      contentArea.innerHTML = "<p>Selecione um curso para ver as aulas.</p>";
       return;
     }
-    let savedResponses = JSON.parse(localStorage.getItem("progenResponses") || "[]");
-    savedResponses.push({
-      studentName: name,
-      activityName: activity,
-      responseText: response,
-      ok: false,
-      timestamp: new Date().toISOString()
+    let lessons = getLessons();
+    let lista = lessons[currentCourse] || [];
+    let html = `<h2>Aulas do curso ${COURSE_NAMES[currentCourse] || "Todos os Cursos"}</h2><ul>`;
+    lista.forEach((item, idx) => {
+      html += `<li>`;
+      if(item.type === 'pdf' || item.type === 'video' || item.type === 'image') {
+        html += `<a class="content-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.label}</a>`;
+      } else if(item.type === 'text') {
+        html += `<strong>${item.label}:</strong><p>${item.content}</p>`;
+      }
+      if(isProfessor) {
+        html += `<span class="lesson-actions">
+          <button class="lesson-edit" onclick="editLesson(${idx})">Editar</button>
+          <button class="lesson-remove" onclick="removeLesson(${idx})">Remover</button>
+          </span>`;
+      }
+      html += `</li>`;
+      if(isProfessor && editingIdx === idx){
+        html += `<div class="edit-form-area">
+        <form onsubmit="saveEditLesson(event,${idx})">
+          <label>Título/Descrição: <input type="text" id="edit-label" value="${item.label}" required /></label><br>
+          ${item.type === 'text' ? 
+            `<label>Conteúdo: <input type="text" id="edit-content" value="${item.content}" required /></label>` : 
+            `<label>URL: <input type="text" id="edit-url" value="${item.url}" required /></label>`}
+          <button type="submit">Salvar</button>
+          <button type="button" onclick="cancelEdit()">Cancelar</button>
+        </form>
+        </div>`;
+      }
     });
+    html += "</ul>";
+    contentArea.innerHTML = html;
+    formArea.innerHTML = "";
+    addContentArea.style.display = "none";
+    contentArea.focus();
+  }
+
+  window.editLesson = function(idx){
+    editingIdx = idx;
+    renderLessons();
+  }
+  window.cancelEdit = function(){
+    editingIdx = null;
+    renderLessons();
+  }
+  window.saveEditLesson = function(e,idx){
+    e.preventDefault();
+    let lessons = getLessons();
+    lessons[currentCourse][idx].label = document.getElementById("edit-label").value;
+    if(lessons[currentCourse][idx].type === 'text'){
+      lessons[currentCourse][idx].content = document.getElementById("edit-content").value;
+    } else {
+      lessons[currentCourse][idx].url = document.getElementById("edit-url").value;
+    }
+    saveLessons(lessons);
+    editingIdx = null;
+    renderLessons();
+  }
+  window.removeLesson = function(idx){
+    if(confirm("Tem certeza que deseja remover esta aula?")){
+      let lessons = getLessons();
+      lessons[currentCourse].splice(idx,1);
+      saveLessons(lessons);
+      renderLessons();
+    }
+  }
+
+  // Botão Conteúdos das Aulas - exibe seleção dos cursos
+  btnContents.addEventListener("click",()=>{
+    if(isProfessor){
+      currentCourse = null;
+      contentArea.innerHTML = "";
+      formArea.innerHTML = "";
+      addContentArea.style.display = "none";
+      buttonCursoContainer.style.display = "block";
+      buttonCursoContainer.innerHTML = "";
+      // Para professor: mostrar botões para cada curso para exibir conteúdo diretamente
+      ["informatica", "logica", "especializacao"].forEach(curso => {
+        const btn = document.createElement("button");
+        btn.textContent = COURSE_NAMES[curso];
+        btn.onclick = () => {
+          currentCourse = curso;
+          renderLessons();
+        };
+        buttonCursoContainer.appendChild(btn);
+      });
+    } else {
+      showCourseButtons();
+    }
+  });
+
+  // Formulario para envio de resposta (igual antes)
+  btnSubmit.addEventListener("click", () => {
+    formArea.innerHTML = `
+    <h2>Enviar Respostas dos Exercícios</h2>
+    <form id="response-form" aria-label="Formulário para enviar respostas">
+      <label for="student-name">Nome do aluno:</label>
+      <input type="text" id="student-name" name="studentName" required aria-required="true" />
+      <label for="activity-name">Nome da atividade:</label>
+      <input type="text" id="activity-name" name="activityName" required aria-required="true" />
+      <label for="response-text">Resposta:</label>
+      <textarea id="response-text" name="responseText" required aria-required="true"></textarea>
+      <button type="submit">Enviar</button>
+      <div id="form-message" role="alert" aria-live="assertive"></div>
+    </form>`;
+    contentArea.innerHTML = "";
+    addContentArea.style.display = "none";
+    const form = document.getElementById("response-form");
+    const msg = document.getElementById("form-message");
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = form.studentName.value.trim();
+      const activity = form.activityName.value.trim();
+      const response = form.responseText.value.trim();
+      if(name === "" || activity === "" || response === ""){
+        msg.textContent = "Por favor, preencha todos os campos.";
+        msg.style.color = "#e53935";
+        return;
+      }
+      let savedResponses = JSON.parse(localStorage.getItem("progenResponses") || "[]");
+      savedResponses.push({
+        studentName: name,
+        activityName: activity,
+        responseText: response,
+        ok: false,
+        timestamp: new Date().toISOString()
+      });
+      localStorage.setItem("progenResponses", JSON.stringify(savedResponses));
+      msg.style.color = "#2e7d32";
+      msg.textContent = "Resposta enviada com sucesso!";
+      form.reset();
+      form.studentName.focus();
+    });
+    formArea.focus();
+  });
+
+  // Postar nova aula professor
+  btnAddContent.addEventListener("click", () => {
+    if (isProfessor) {
+      resetState();
+      addContentArea.style.display = "block";
+      cursoSelecao.value = "informatica";
+    }
+  });
+
+  document.getElementById("add-content-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const curso = cursoSelecao.value;
+    const label = document.getElementById("lesson-label").value.trim();
+    const type = document.getElementById("lesson-type").value;
+    const url = document.getElementById("lesson-url").value.trim();
+
+    if (!curso) {
+      alert("Por favor, selecione um curso.");
+      return;
+    }
+    if (label === "" || url === "") {
+      document.getElementById("add-content-message").textContent = "Preencha todos os campos.";
+      document.getElementById("add-content-message").style.color = "#e53935";
+      return;
+    }
+
+    let lessons = getLessons();
+    if(!lessons[curso]) lessons[curso] = [];
+
+    if (type === 'text') {
+      lessons[curso].push({ type: 'text', label, content: url });
+    } else {
+      lessons[curso].push({ type, label, url });
+    }
+    saveLessons(lessons);
+
+    document.getElementById("add-content-message").textContent = "Aula publicada!";
+    document.getElementById("add-content-message").style.color = "#2e7d32";
+    document.getElementById("lesson-label").value = "";
+    document.getElementById("lesson-url").value = "";
+    document.getElementById("lesson-label").focus();
+
+    if(currentCourse === curso) renderLessons();
+  });
+
+  btnVerRespostas.addEventListener("click", () => {
+    if (!isProfessor) return alert("Apenas para professor.");
+    let savedResponses = JSON.parse(localStorage.getItem("progenResponses") || "[]");
+    let html = "<h2>Respostas dos Exercícios</h2><ul>";
+    savedResponses.forEach((r, idx) => {
+      html += `<li>
+        <strong>${r.studentName}</strong> - <em>${r.activityName}</em><br>
+        <span>${r.responseText}</span>
+        ${r.ok ? `<span class="response-ok"> (OK Recebido)</span>` : ""}
+        <button class="btn-receber" onclick="marcarRecebido(${idx})">${r.ok ? 'Desmarcar OK' : 'Marcar OK Recebido'}</button>
+      </li>`;
+    });
+    html += "</ul>";
+    contentArea.innerHTML = html;
+    formArea.innerHTML = "";
+    addContentArea.style.display = "none";
+    contentArea.focus();
+  });
+
+  window.marcarRecebido = function(idx){
+    let savedResponses = JSON.parse(localStorage.getItem("progenResponses") || "[]");
+    savedResponses[idx].ok = !savedResponses[idx].ok;
     localStorage.setItem("progenResponses", JSON.stringify(savedResponses));
-    msg.style.color = "#2e7d32";
-    msg.textContent = "Resposta enviada com sucesso!";
-    form.reset();
-    form.studentName.focus();
-  });
-  formArea.focus();
-});
-btnAddContent.addEventListener("click", () => {
-  if (isProfessor) {
-    resetState();
-    addContentArea.style.display = "block";
-    cursoSelecao.value = "informatica";
+    btnVerRespostas.click();
+  };
+
+  // Logout e reset
+  function logout() {
+    isProfessor = false;
+    currentCourse = null;
+    editingIdx = null;
+    showScreen("login");
   }
-});
-document.getElementById("add-content-form").addEventListener("submit", e => {
-  e.preventDefault();
-  const curso = cursoSelecao.value;
-  const label = document.getElementById("lesson-label").value.trim();
-  const type = document.getElementById("lesson-type").value;
-  const url = document.getElementById("lesson-url").value.trim();
-  if (!curso) {
-    alert("Por favor, selecione um curso.");
-    return;
-  }
-  if (label === "" || url === "") {
-    document.getElementById("add-content-message").textContent = "Preencha todos os campos.";
-    document.getElementById("add-content-message").style.color = "#e53935";
-    return;
-  }
-  let lessons = getLessons();
-  if(!lessons[curso]) lessons[curso] = [];
-  if (type === 'text') {
-    lessons[curso].push({ type: 'text', label, content: url });
-  } else {
-    lessons[curso].push({ type, label, url });
-  }
-  saveLessons(lessons);
-  document.getElementById("add-content-message").textContent = "Aula publicada!";
-  document.getElementById("add-content-message").style.color = "#2e7d32";
-  document.getElementById("lesson-label").value = "";
-  document.getElementById("lesson-url").value = "";
-  document.getElementById("lesson-label").focus();
-  if(currentCourse === curso) renderLessons();
-});
-btnVerRespostas.addEventListener("click", () => {
-  if (!isProfessor) return alert("Apenas para professor.");
-  let savedResponses = JSON.parse(localStorage.getItem("progenResponses") || "[]");
-  let html = "<h2>Respostas dos Exercícios</h2><ul>";
-  savedResponses.forEach((r, idx) => {
-    html += `<li>
-      <strong>${r.studentName}</strong> - <em>${r.activityName}</em><br>
-      <span>${r.responseText}</span>
-      ${r.ok ? `<span class="response-ok"> (OK Recebido)</span>` : ""}
-      <button class="btn-receber" onclick="marcarRecebido(${idx})">${r.ok ? 'Desmarcar OK' : 'Marcar OK Recebido'}</button>
-    </li>`;
-  });
-  html += "</ul>";
-  contentArea.innerHTML = html;
-  formArea.innerHTML = "";
-  addContentArea.style.display = "none";
-  contentArea.focus();
-});
-window.marcarRecebido = function(idx){
-  let savedResponses = JSON.parse(localStorage.getItem("progenResponses") || "[]");
-  savedResponses[idx].ok = !savedResponses[idx].ok;
-  localStorage.setItem("progenResponses", JSON.stringify(savedResponses));
-  btnVerRespostas.click();
-};
-showScreen("login");
-passwordInput.focus();
+
+  showScreen("login");
+  passwordInput.focus();
+
 </script>
 </body>
 </html>
